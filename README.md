@@ -1,4 +1,4 @@
-# Mishke & Lyden — Wedding Website
+# Lyden & Mishke — Wedding Website
 
 A responsive static wedding website designed for GitHub Pages.
 
@@ -9,7 +9,7 @@ A responsive static wedding website designed for GitHub Pages.
 - RSVP form UI (requires a free form endpoint to actually collect submissions)
 
 ## Publish with GitHub Pages
-1. Create a GitHub repository, for example `mishke-lyden-wedding`.
+1. Create a GitHub repository, for example `Lyden-Mishke-wedding`.
 2. Upload `index.html`, `styles.css`, and `script.js` to the repository root.
 3. In the repository open **Settings → Pages**.
 4. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
