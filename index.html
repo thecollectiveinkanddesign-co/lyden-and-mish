@@ -77,20 +77,50 @@
   <div class="section-label">05 — THE CELEBRATION</div><p class="eyebrow">WEDDING DAY</p><h2>Our day, together</h2><p class="intro">A little glimpse of how the day may unfold. Final timings will be confirmed closer to the wedding.</p>
   <div class="schedule-list"><div><time>14:30</time><span>Guest arrival</span><i>✦</i></div><div><time>15:00</time><span>The ceremony</span><i>♡</i></div><div><time>16:00</time><span>Canapés & photographs</span><i>✦</i></div><div><time>18:00</time><span>Reception & dinner</span><i>♡</i></div><div><time>20:00</time><span>Speeches & celebration</span><i>✦</i></div><div><time>21:00</time><span>Dancing, together</span><i>♡</i></div></div>
 </section>
+
 <section class="rsvp section" id="rsvp">
-  <div class="rsvp-inner"><div class="section-label">06 — PLEASE REPLY</div><p class="eyebrow">WE SAVED YOU A SEAT</p><h2>Will you join us?</h2><p>It wouldn't be the same without you. Kindly let us know if you'll be celebrating with us.</p>
-  <form id="rsvp-form" data-endpoint="https://formspree.io/f/xyejkyvp">
-    <label>Your full name<input name="name" required autocomplete="name" placeholder="Name and surname"></label>
-    <label>Email address<input type="email" name="email" autocomplete="email" placeholder="you@example.com"></label>
-    <fieldset><legend>Will you be joining us?</legend><label class="choice"><input type="radio" name="attendance" value="Joyfully accepts" required> Joyfully accepts</label><label class="choice"><input type="radio" name="attendance" value="Regretfully declines"> Regretfully declines</label></fieldset>
-    <label>Number attending<select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-    <label>Dietary requirements / allergies<textarea name="dietary" rows="3" placeholder="Let us know how we can accommodate you"></textarea></label>
-    <label>Message for the couple<textarea name="message" rows="3" placeholder="A little note, if you'd like…"></textarea></label>
-    <button class="button" type="submit">Send your RSVP <span>♡</span></button>
-    <p class="form-note">Please reply by <strong>date to be confirmed</strong>. This demo form needs a free form-service endpoint to receive submissions; see README.</p>
-    <p id="form-status" role="status"></p>
-  </form></div>
+  <div class="rsvp-inner">
+    <div class="section-label">06 — PLEASE REPLY</div>
+    <p class="eyebrow">WE SAVED YOU A SEAT</p>
+    <h2>Will you join us?</h2>
+    <p>It wouldn't be the same without you. Kindly let us know if you'll be celebrating with us.</p>
+
+    <form id="rsvp-form" action="https://formspree.io/f/xyejkyvp" method="POST">
+      <label for="guest-name">Your full name</label>
+      <input type="text" id="guest-name" name="Full name" required>
+
+      <label for="guest-email">Email address</label>
+      <input type="email" id="guest-email" name="Email address" required>
+
+      <label for="attendance">Will you be joining us?</label>
+      <select id="attendance" name="Attendance" required>
+        <option value="">Please select</option>
+        <option value="Joyfully accepts">Joyfully accepts</option>
+        <option value="Regretfully declines">Regretfully declines</option>
+      </select>
+
+      <label for="guests">Number attending</label>
+      <select id="guests" name="Number attending" required>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+
+      <label for="dietary">Dietary requirements / allergies</label>
+      <textarea id="dietary" name="Dietary requirements or allergies"></textarea>
+
+      <label for="message">Message for the couple</label>
+      <textarea id="message" name="Message for the couple"></textarea>
+
+      <button type="submit">Send your RSVP ♡</button>
+    </form>
+
+    <p>Please reply by <strong>date to be confirmed</strong>.</p>
+  </div>
 </section>
+
 <section class="faq section" id="faq"><div class="section-label">07 — THE LITTLE DETAILS</div><p class="eyebrow">GOOD TO KNOW</p><h2>Frequently asked</h2>
   <div class="faq-list">
     <details><summary>Can I bring a plus-one? <span>＋</span></summary><p>Please only RSVP for the guests named on your invitation. If you're unsure, reach out to us.</p></details>
