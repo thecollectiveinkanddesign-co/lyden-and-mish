@@ -1,7 +1,92 @@
+
 const weddingDate = new Date("2027-06-26T15:00:00+02:00").getTime();
-function tick(){const diff=Math.max(0,weddingDate-Date.now());const vals={days:Math.floor(diff/86400000),hours:Math.floor(diff/3600000)%24,minutes:Math.floor(diff/60000)%60,seconds:Math.floor(diff/1000)%60};for(const [id,val] of Object.entries(vals)){const el=document.getElementById(id);if(el)el.textContent=String(val).padStart(2,"0");}}
-tick();setInterval(tick,1000);
-const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector("#nav");toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
-const form=document.querySelector("#rsvp-form"),status=document.querySelector("#form-status");
-// Configure a real endpoint in README. Until then, do not pretend a response was sent.
-form.addEventListener("submit",async e=>{e.preventDefault();const endpoint=form.dataset.endpoint;if(!endpoint){status.textContent="The RSVP form design is ready, but submissions are not connected yet. Please contact the couple directly until the form endpoint is configured.";return;}const button=form.querySelector("button");button.enabled=true;status.textContent="Sending…";try{const response=await fetch(endpoint,{method:"POST",body:new FormData(form),headers:{Accept:"application/json"}});if(!response.ok)throw new Error("Submission failed");status.textContent="Thank you! Your RSVP has been received.";form.reset();}catch(err){status.textContent="We couldn't send that just now. Please try again or contact the couple."; }finally{button.disabled=false;}});
+
+function tick() {
+  const diff = Math.max(0, weddingDate - Date.now());
+
+  const vals = {
+    days: Math.floor(diff / 86400000),
+    hours: Math.floor(diff / 3600000) % 24,
+    minutes: Math.floor(diff / 60000) % 60,
+    seconds: Math.floor(diff / 1000) % 60
+  };
+
+  for (const [id, val] of Object.entries(vals)) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = String(val).padStart(2, "0");
+  }
+}
+
+tick();
+setInterval(tick, 1000);
+
+// Mobile navigation
+const toggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector("#nav");
+
+if (toggle && nav) {
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute(
+      "aria-label",
+      open ? "Close navigation" : "Open navigation"
+    );
+  });
+
+  nav.querySelectorAll("a").forEach(a =>
+    a.addEventListener("click", () => nav.classList.remove("open"))
+  );
+}
+
+// Formspree RSVP
+const rsvpForm = document.getElementById("rsvp-form");
+
+if (rsvpForm) {
+  rsvpForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const submitButton = rsvpForm.querySelector('button[type="submit"]');
+
+    if (!submitButton) return;
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending your RSVP...";
+
+    try {
+      const response = await fetch(
+        "https://formspree.io/f/xyejkyvp",
+        {
+          method: "POST",
+          body: new FormData(rsvpForm),
+          headers: {
+            Accept: "application/json"
+          }
+        }
+      );
+
+      if (response.ok) {
+        rsvpForm.reset();
+        submitButton.textContent = "RSVP received ♡";
+
+        let successMessage = document.getElementById("rsvp-success");
+
+        if (!successMessage) {
+          successMessage = document.createElement("p");
+          successMessage.id = "rsvp-success";
+          successMessage.setAttribute("role", "status");
+          rsvpForm.appendChild(successMessage);
+        }
+
+        successMessage.textContent =
+          "Thank you! Your RSVP has been sent to Lyden & Mishke ♡";
+      } else {
+        submitButton.textContent = "Something went wrong — try again";
+        submitButton.disabled = false;
+      }
+    } catch (error) {
+      submitButton.textContent = "Connection error — try again";
+      submitButton.disabled = false;
+    }
+  });
+}
