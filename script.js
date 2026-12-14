@@ -35,8 +35,21 @@ if (toggle && nav) {
   });
 
   nav.querySelectorAll("a").forEach(a =>
-    a.addEventListener("click", () => nav.classList.remove("open"))
+    a.addEventListener("click", () => {
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open navigation");
+    })
   );
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open navigation");
+      toggle.focus();
+    }
+  });
 }
 
 // Formspree RSVP
@@ -89,4 +102,23 @@ if (rsvpForm) {
       submitButton.disabled = false;
     }
   });
+}
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealElements = document.querySelectorAll("main > section:not(.hero), footer");
+
+if (!reducedMotion && "IntersectionObserver" in window) {
+  revealElements.forEach(element => element.classList.add("reveal"));
+  document.documentElement.classList.add("js-reveal");
+
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  revealElements.forEach(element => revealObserver.observe(element));
 }
