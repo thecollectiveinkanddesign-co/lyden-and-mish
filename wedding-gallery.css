@@ -1,0 +1,130 @@
+
+/* THROUGH YOUR EYES - WEDDING GALLERY */
+
+.wedding-gallery {
+    position: relative;
+    padding: 80px 24px;
+    background: var(--ivory, #F8EFE1);
+    color: var(--chocolate, #4E3428);
+    text-align: center;
+    overflow: hidden;
+}
+
+.wedding-gallery-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 45px 30px;
+    background: var(--cream, #FDF9F3);
+    border: 1px solid var(--gold, #B69A6B);
+    outline: 1px solid var(--champagne, #DCC7A8);
+    outline-offset: 7px;
+    box-shadow: 0 15px 45px #4E34280D;
+}
+
+.wedding-gallery .gallery-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mocha, #92735D);
+}
+
+.wedding-gallery h2 {
+    font-family: 'Italianno', cursive;
+    font-size: clamp(65px, 10vw, 100px);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--chocolate, #4E3428);
+    margin: 18px 0;
+}
+
+.wedding-gallery p {
+    max-width: 460px;
+    margin: 18px auto;
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.gallery-divider {
+    width: 100px;
+    height: 1px;
+    background: var(--gold, #B69A6B);
+    margin: 25px auto;
+}
+
+.wedding-gallery .qr-frame {
+    display: table;
+    max-width: 100%;
+    padding: 20px;
+    margin: 28px auto;
+    background: #FFFFFF;
+    border: 1px solid var(--gold, #B69A6B);
+    box-shadow: 0 5px 20px #4E342810;
+}
+
+.wedding-gallery .qr-frame img,
+.wedding-gallery .qr-frame canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: auto;
+}
+
+.wedding-gallery .scan-note {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mocha, #92735D);
+}
+
+.wedding-gallery .gallery-button {
+    display: inline-block;
+    padding: 16px 32px;
+    margin: 15px auto;
+    background: var(--chocolate, #4E3428);
+    color: var(--cream, #FDF9F3);
+    border: 1px solid var(--chocolate, #4E3428);
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.wedding-gallery .gallery-button:hover {
+    background: var(--olive, #50543B);
+    border-color: var(--olive, #50543B);
+    transform: translateY(-2px);
+}
+
+.wedding-gallery .gallery-note {
+    font-family: 'Italianno', cursive;
+    font-size: 38px;
+    line-height: 1.2;
+    color: var(--mocha, #92735D);
+    margin-top: 30px;
+}
+
+.wedding-gallery .gallery-small-note {
+    font-size: 11px;
+    color: var(--mocha, #92735D);
+}
+
+@media (max-width: 600px) {
+    .wedding-gallery {
+        padding: 55px 20px;
+    }
+
+    .wedding-gallery-inner {
+        padding: 30px 18px;
+    }
+
+    .wedding-gallery .gallery-button {
+        padding: 15px 20px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

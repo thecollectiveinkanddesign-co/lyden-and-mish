@@ -3,26 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f3ec">
+<meta name="theme-color" content="#F8EFE1">
 <meta name="description" content="Lyden & Mishke — celebrating our forever, 26 June 2027 at De Uijlenes, South Africa.">
 <title>Lyden & Mishke | Our Forever Begins</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italianno&family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="wedding-gallery.css">
 </head>
 <body>
 <div class="announcement">A little love, a lifetime together <span>✦</span> 26 June 2027</div>
 <header class="site-header">
   <a class="brand" href="#home">L <span>&</span> M</a>
-  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">☰</button>
   <nav id="nav">
     <a href="#story">Our story</a><a href="#details">The day</a><a href="#stay">Stay</a><a href="#faq">FAQs</a><a class="nav-rsvp" href="#rsvp">RSVP</a>
   </nav>
 </header>
 <main>
 <section class="hero" id="home">
-  <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="arch"></div><div class="sprig sprig-left">❧</div><div class="sprig sprig-right">❧</div></div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="arch"></div>
+  </div>
   <div class="hero-copy">
     <p class="eyebrow">WITH FULL HEARTS & OPEN ARMS</p>
     <h1>Lyden <em>&</em> Mishke</h1>
@@ -43,7 +47,7 @@
 <section class="story section" id="story">
   <div class="section-label">01 — THE BEGINNING</div>
   <div class="story-grid">
-    <div class="story-visual"><div class="photo-frame"><span class="photo-caption">A little bit of fate<br>and a whole lot of love</span><span class="flower">✿</span></div></div>
+    <div class="story-visual"><div class="romantic-photo-frame"><img src="images/couple.jpg" alt="Lyden and Mishke embracing on a beach at sunset" class="romantic-photo" loading="lazy"><span class="photo-caption">A little bit of fate<br>and a whole lot of love</span></div></div>
     <div class="story-copy"><p class="eyebrow">HOW IT ALL BEGAN</p><h2>Two hearts.<br><em>One beautiful story.</em></h2>
       <p>Somehow, among all the people in this world, we found each other. What began as a moment became a thousand little memories, a home in one another, and a love we want to celebrate with the people who mean the most to us.</p>
       <p>Now, we're choosing forever—and we'd be so happy to have you there.</p>
@@ -66,8 +70,10 @@
   </div>
 </section>
 <section class="dress section">
-  <div class="dress-content"><div class="section-label">03 — DRESS WITH LOVE</div><p class="eyebrow">THE DRESS CODE</p><h2>Romantic<br><em>earthy elegance</em></h2><p>Think soft, natural and effortlessly beautiful. We envision warm neutrals, muted greens, dusty rose, terracotta and relaxed formal or semi-formal looks.</p><div class="swatches"><span title="Ivory"></span><span title="Sage"></span><span title="Olive"></span><span title="Terracotta"></span><span title="Dusty rose"></span><span title="Sand"></span></div><p class="small-note">Please avoid wearing white or bridal ivory. More detailed guidance will be shared closer to the day.</p></div>
-  <div class="dress-art"><div class="dried-flower">✾<br>❧<br>✿</div><p>soft tones · natural textures · a touch of romance</p></div>
+  <div class="dress-content"><div class="section-label">03 — DRESS WITH LOVE</div><p class="eyebrow">THE DRESS CODE</p><h2>Romantic<br><em>earthy elegance</em></h2><p>Think soft, natural and effortlessly beautiful. We envision warm neutrals, muted greens, dusty rose, terracotta and relaxed formal or semi-formal looks.</p><div class="swatches"></span><span title="Sage"></span><span title="Olive"></span><span title="Terracotta"></span><span title="Dusty rose"></span><span title="Sand"></span></div><p class="small-note">Please avoid wearing white or bridal ivory. More detailed guidance will be shared closer to the day.</p></div>
+ <div class="dress-art">
+    <img src="images/run.jpeg" alt="Our love story">
+</div>
 </section>
 <section class="stay section" id="stay">
   <div class="section-label">04 — MAKE A WEEKEND OF IT</div><p class="eyebrow">ACCOMMODATION</p><h2>Stay a little longer</h2><p class="intro">If you're travelling to celebrate with us, here's a helpful starting point for planning your stay around Gansbaai.</p>
@@ -133,6 +139,106 @@
 </section>
 <section class="gifts"><div class="gift-mark">♡</div><p class="eyebrow">YOUR PRESENCE IS OUR PRESENT</p><h2>Gifts & good wishes</h2><p>Having you with us is the greatest gift. If you'd still like to bless us with something, registry or gifting details will be shared here when ready.</p></section>
 </main>
+
+<!-- WEDDING GALLERY START -->
+
+<section class="wedding-gallery section" id="memories">
+
+    <div class="wedding-gallery-inner">
+
+        <div class="gallery-label">
+            Our wedding memories
+        </div>
+
+        <h2>Through Your Eyes</h2>
+
+        <div class="gallery-divider"></div>
+
+        <p>
+            Every little moment, every laugh,
+            every dance and every happy tear.
+            Help us remember our special day
+            through your eyes.
+        </p>
+
+        <div class="qr-frame" id="weddingQR">
+            <span id="qrFallback">Use the link below to share photos.</span>
+        </div>
+
+        <p class="scan-note">
+            Scan &middot; Capture &middot; Share
+        </p>
+
+        <p>
+            Scan the QR code using your phone camera,
+            take photographs or select your favourite
+            moments from your gallery and share them with us.
+        </p>
+
+        <a
+            id="weddingUploadLink"
+            href="https://script.google.com/macros/s/AKfycbxR85_oNeByG6_QHa1uH1DB5J80SvofU7pQP4l8z6sEGcjkVldl4hPwNrJpVJNItQmS/exec"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gallery-button"
+        >
+            Share your memories
+        </a>
+
+        <p class="gallery-small-note">
+            No app or account needed.
+            Share memories throughout the celebration.
+            Your photographs are sent privately to us.
+        </p>
+
+        <div class="gallery-divider"></div>
+
+        <p class="gallery-note">
+            A thousand little moments,<br>
+            one beautiful love story.
+        </p>
+
+    </div>
+
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+(function () {
+
+    const uploadLink = document.getElementById(
+        "weddingUploadLink"
+    );
+
+    const qrContainer = document.getElementById(
+        "weddingQR"
+    );
+
+    if (
+        uploadLink &&
+        qrContainer &&
+        typeof QRCode !== "undefined"
+    ) {
+
+        qrContainer.innerHTML = "";
+
+        new QRCode(qrContainer, {
+            text: uploadLink.href,
+            width: 220,
+            height: 220,
+            colorDark: "#4E3428",
+            colorLight: "#FFFFFF",
+            correctLevel: QRCode.CorrectLevel.M
+        });
+
+    }
+
+})();
+</script>
+
+<!-- WEDDING GALLERY END -->
+
 <footer><div class="footer-monogram">M <span>&</span> L</div><h2>Lyden <em>&</em> Mishke</h2><p>We can't wait to celebrate with you.</p><div class="footer-date">26 · 06 · 2027 <span>✦</span> DE UIJLENES</div><small>MADE WITH LOVE, FOR OUR FAVOURITE PEOPLE</small></footer>
 <script src="script.js"></script>
 </body></html>
