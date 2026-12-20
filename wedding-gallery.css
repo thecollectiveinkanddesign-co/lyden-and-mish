@@ -53,32 +53,6 @@
     margin: 25px auto;
 }
 
-.wedding-gallery .qr-frame {
-    display: table;
-    max-width: 100%;
-    padding: 20px;
-    margin: 28px auto;
-    background: #FFFFFF;
-    border: 1px solid var(--gold, #B69A6B);
-    box-shadow: 0 5px 20px #4E342810;
-}
-
-.wedding-gallery .qr-frame img,
-.wedding-gallery .qr-frame canvas {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin: auto;
-}
-
-.wedding-gallery .scan-note {
-    font-family: 'Jost', sans-serif;
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--mocha, #92735D);
-}
-
 .wedding-gallery .gallery-button {
     display: inline-block;
     padding: 16px 32px;
